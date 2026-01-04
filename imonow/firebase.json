@@ -1,0 +1,25 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "imonow",
+          "appId": "1:568266456014:android:6f86f949180c2f9f94499f",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "imonow",
+          "configurations": {
+            "android": "1:568266456014:android:6f86f949180c2f9f94499f",
+            "ios": "1:568266456014:ios:8437ec0de69e551494499f",
+            "macos": "1:568266456014:ios:8437ec0de69e551494499f",
+            "web": "1:568266456014:web:d68e127ef929d9bc94499f",
+            "windows": "1:568266456014:web:5fce922708eb616a94499f"
+          }
+        }
+      }
+    }
+  }
+}

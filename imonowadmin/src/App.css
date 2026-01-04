@@ -1,0 +1,332 @@
+:root {
+  --primary-color: #2575FC;
+  --secondary-color: #6A11CB;
+  --accent-color: #00D2FF;
+  --success-color: #00C853;
+  --danger-color: #FF1744;
+  --bg-color: #F4F7F6;
+  --sidebar-bg: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --text-color: #1A1A1A;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', 'Segoe UI', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.App-container {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  background: var(--sidebar-bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+  z-index: 10;
+}
+
+.logo {
+  margin-bottom: 40px;
+  padding: 0 10px;
+}
+
+.logo h2 {
+  margin: 0;
+  background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.logo span {
+  font-size: 0.8rem;
+  color: #888;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.sidebar nav button {
+  width: 100%;
+  padding: 15px 20px;
+  margin-bottom: 10px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: 1rem;
+  color: #666;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+}
+
+.sidebar nav button:hover {
+  background: rgba(37, 117, 252, 0.05);
+  color: var(--primary-color);
+}
+
+.sidebar nav button.active {
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  box-shadow: 0 4px 15px rgba(37, 117, 252, 0.3);
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.top-bar {
+  height: 70px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.top-bar h1 {
+  font-size: 1.5rem;
+  margin: 0;
+  color: #333;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.content-area {
+  flex: 1;
+  padding: 30px 40px;
+  overflow-y: auto;
+}
+
+/* Request Cards */
+.request-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 25px;
+}
+
+.request-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.request-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-badge.pending {
+  background: #FFF3E0;
+  color: #FF9800;
+}
+
+.status-badge.accepted {
+  background: #E8F5E9;
+  color: #4CAF50;
+}
+
+.status-badge.declined {
+  background: #FFEBEE;
+  color: #F44336;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.card-actions button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-accept {
+  background: var(--success-color);
+  color: white;
+}
+
+.btn-accept:hover {
+  background: #00B248;
+}
+
+.btn-decline {
+  background: var(--danger-color);
+  color: white;
+}
+
+.btn-decline:hover {
+  background: #D50000;
+}
+
+/* Payments View */
+.payments-view {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.revenue-card {
+  background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+  color: white;
+  padding: 40px;
+  border-radius: 24px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(37, 117, 252, 0.3);
+  text-align: center;
+}
+
+.revenue-card h3 {
+  margin: 0;
+  opacity: 0.8;
+  font-weight: 500;
+}
+
+.revenue-card .amount {
+  font-size: 4rem;
+  font-weight: 800;
+  margin: 10px 0;
+}
+
+.revenue-card p {
+  margin: 0;
+  opacity: 0.7;
+}
+
+.transaction-list {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.transaction-item:last-child {
+  border-bottom: none;
+}
+
+.trans-info h4 {
+  margin: 0 0 5px 0;
+  color: #333;
+}
+
+.trans-info p {
+  margin: 0;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.trans-amount {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--success-color);
+}
+
+/* Grid View for Apartments */
+.grid-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.apartment-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.apartment-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.apartment-details {
+  padding: 20px;
+}
+
+.apartment-details h3 {
+  margin: 0 0 5px 0;
+  font-size: 1.1rem;
+}
+
+.apartment-details .price {
+  color: var(--primary-color);
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin: 5px 0;
+}
+
+.apartment-details .location {
+  color: #888;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.owner-tag {
+  display: inline-block;
+  background: #f0f0f0;
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 10px;
+}
